@@ -1,0 +1,43 @@
+#%Module -*- tcl -*-
+
+lappend auto_path /apps/modulelibs/UsefulModuleFunctions
+package require modulefunctions 1.0
+
+proc ModulesHelp { } {
+  puts stderr {SAS is a data and artificial intelligence software developed by SAS Institute for data management, advanced analytics, multivariate analysis, business intelligence, and predictive analytics. This is a full SAS Foundation installation including all components licenced to UCL.}
+}
+module-whatis {SAS is a data and artificial intelligence software developed by SAS Institute for data management, advanced analytics, multivariate analysis, business intelligence, and predictive analytics. This is a full SAS Foundation installation including all components licenced to UCL.}
+
+conflict sas
+
+set prefix /apps/SAS/9.4M9/SASFoundation/9.4/SASFoundation/9.4
+
+append-path PATH  $prefix
+
+# set TMPDIR if doesn't exist - on login node set to $XDG_RUNTIME_DIR (/run/user/$uid)
+if [modulefunctions::isModuleLoad] {
+    if [modulefunctions::isTMPDIR] {
+        # Check TMPDIR has a reasonable amount of free space (1GB): if not, point to Scratch instead
+        if {[modulefunctions::getTmpdirFreeSpace] < (1024*1024)} {
+            setenv TMPDIR $::env(HOME)/Scratch/sas_tmpdirs/[randomLabel]
+        }
+    } else {
+        if {[info exists ::env(XDG_RUNTIME_DIR)]} {
+            setenv TMPDIR $::env(XDG_RUNTIME_DIR)/sas_tmpdirs.[randomLabel]
+        } else {
+            setenv TMPDIR /tmp/sas_tmpdirs.[randomLabel]
+        }
+    }
+}
+
+if {[modulefunctions::isModuleLoad]} {
+    puts stderr "Creating SAS temp directory:"
+    puts stderr "  TMPDIR=$::env(TMPDIR)"
+    if { [modulefunctions::createDir "$::env(TMPDIR)"] } {
+        puts stderr ""
+    } else {
+        puts stderr "SAS temp directory creation failed."
+        break
+    }
+}
+

@@ -27,19 +27,19 @@ set xdg_dir      "$matlab_base/run"
 set cache_dir    "$matlab_base/cache"
 set user_dir     "$matlab_base/userpath"
 
-if {[modulefunctions::isModuleLoad]} {
+if { [modulefunctions::isModuleLoad] } {
     puts stderr "Loading Matlab Container"
-    if {[modulefunctions::createDir "$matlab_base"]}{puts stderr "Creating Matlab Scratch directory:$matlab_base"}
+    if { [modulefunctions::createDir "$matlab_base"] } {puts stderr "Creating Matlab Scratch directory:$matlab_base"}
     else {puts stderr "Matlab Scratch directory creation failed." break}
-    if {[modulefunctions::createDir "$tmp_dir"]}{puts stderr "Creating Matlab tmp directory:$tmp_dir"}
+    if { [modulefunctions::createDir "$tmp_dir"] } {puts stderr "Creating Matlab tmp directory:$tmp_dir"}
     else {puts stderr "Matlab tmp directory creation failed." break}
-    if {[modulefunctions::createDir "$pref_dir"]}{puts stderr "Creating Matlab pref directory:$pref_dir"}
+    if { [modulefunctions::createDir "$pref_dir"] } {puts stderr "Creating Matlab pref directory:$pref_dir"}
     else {puts stderr "Matlab pref directory creation failed." break}
-    if {[modulefunctions::createDir "$xdg_dir"]}{puts stderr "Creating Matlab xdg directory:$xdg_dir"}
+    if { [modulefunctions::createDir "$xdg_dir"] } {puts stderr "Creating Matlab xdg directory:$xdg_dir"}
     else {puts stderr "Matlab xdg directory creation failed." break}
-    if {[modulefunctions::createDir "$cache_dir"]}{puts stderr "Creating Matlab cache directory:$cache_dir"}
+    if { [modulefunctions::createDir "$cache_dir"] } {puts stderr "Creating Matlab cache directory:$cache_dir"}
     else {puts stderr "Matlab cache directory creation failed." break}
-    if {[modulefunctions::createDir "$user_dir"]}{puts stderr "Creating Matlab user directory:$user_dir"}
+    if { [modulefunctions::createDir "$user_dir"] } {puts stderr "Creating Matlab user directory:$user_dir"}
     else {puts stderr "Matlab user directory creation failed." break}
 }
 

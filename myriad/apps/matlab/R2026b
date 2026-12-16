@@ -61,4 +61,4 @@ setenv SINGULARITY_TMPDIR     $tmp_dir
 
 set-alias matlab "apptainer exec $sif_image matlab"
 
-apptainer exec exec $sif_image matlab
+apptainer exec $sif_image matlab

@@ -34,15 +34,35 @@ if {[modulefunctions::isModuleLoad]} {
         puts stderr "Matlab Scratch directory creation failed."
         break
     }
-    if { [modulefunctions::isTMPDIR] } {
-       # Check TMPDIR has a reasonable amount of free space (1GB): if not, point to Scratch instead
-       if {[modulefunctions::getTmpdirFreeSpace] >= (1024*1024)} {
-           modulefunctions::createDir "$tmp_dir"
-           modulefunctions::createDir "$pref_dir"
-           modulefunctions::createDir "$xdg_dir"
-           modulefunctions::createDir "$cache_dir"
-       }
-    } 
+
+    if { [modulefunctions::createDir "$tmp_dir"] } {
+        puts stderr ""
+    } else {
+        puts stderr "Matlab tmp directory creation failed."
+        break
+    }
+
+    if { [modulefunctions::createDir "$pref_dir"] } {
+        puts stderr ""
+    } else {
+        puts stderr "Matlab pref directory creation failed."
+        break
+    }
+           
+    if { [modulefunctions::createDir "$xdg_dir"] } {
+
+        puts stderr ""
+    } else {
+        puts stderr "Matlab xdg directory creation failed."
+        break
+    }
+
+    if { [modulefunctions::createDir "$cache_dir"] } {
+        puts stderr ""
+    } else {
+        puts stderr "Matlab Scratch directory creation failed."
+        break
+    }
 }
 
 setenv TMPDIR                 $tmp_dir

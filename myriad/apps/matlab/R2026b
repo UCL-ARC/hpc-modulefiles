@@ -55,7 +55,7 @@ setenv APPTAINER_TMPDIR       $tmp_dir
 setenv SINGULARITY_TMPDIR     $tmp_dir
 setenv APPTAINER_CACHEDIR     $cache_dir
 setenv SINGULARITY_CACHEDIR   $cache_dir
-setenv APPTAINER_BINDPATH     "$tmp_dir:/tmp,$home:$home"
-setenv SINGULARITY_BINDPATH   "$tmp_dir:/tmp,$home:$home"
+setenv APPTAINER_BINDPATH     "$tmp_dir:/tmp,$home:$home,$user_dir:$home/Documents/MATLAB"
+setenv SINGULARITY_BINDPATH   "$tmp_dir:/tmp,$home:$home,$user_dir:$home/Documents/MATLAB"
 
 set-alias matlab "apptainer exec $sif_image matlab"

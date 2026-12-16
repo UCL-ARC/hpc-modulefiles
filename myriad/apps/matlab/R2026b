@@ -41,6 +41,7 @@ if {[modulefunctions::isModuleLoad]} {
            modulefunctions::createDir "$pref_dir"
            modulefunctions::createDir "$xdg_dir"
            modulefunctions::createDir "$cache_dir"
+       }
     } 
 }
 

@@ -29,6 +29,7 @@ set cache_dir    "matlab_base/cache"
 if {[modulefunctions::isModuleLoad]} {
     puts stderr "Creating Matlab Scratch directory:"
     if { [modulefunctions::createDir "$matlab_base"] } {
+        modulefunctions::createDir "$matlab_base"
         puts stderr ""
     } else {
         puts stderr "Matlab Scratch directory creation failed."

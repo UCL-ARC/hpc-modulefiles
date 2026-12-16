@@ -23,11 +23,11 @@ set matlab_base "$home/Scratch/.matlab_R2026b_appt"
 set sif_image    "/apps/matlab/R2026b/matlab_R2026b_all.sif"
 set tmp_dir      "$matlab_base/tmp"
 set pref_dir     "$matlab_base/prf"
-set xdg_dir      "matlab_base/run"
-set cache_dir    "matlab_base/cache"
+set xdg_dir      "$matlab_base/run"
+set cache_dir    "$matlab_base/cache"
 
 if {[modulefunctions::isModuleLoad]} {
-    puts stderr "Creating Matlab Scratch directory:"
+    puts stderr "Creating Matlab Scratch directory:$matlab_base"
     if { [modulefunctions::createDir "$matlab_base"] } {
         puts stderr ""
     } else {

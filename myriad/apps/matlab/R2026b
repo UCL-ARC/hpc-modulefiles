@@ -17,7 +17,7 @@ module-whatis "Adds Matlab R2026b to your environment using Apptainer."
 
 # Location of Matlab:
 
-setenv MLM_LICENSE_FILE '27001@lic-matlab.ucl.ac.uk'
+setenv MLM_LICENSE_FILE "27001@lic-matlab.ucl.ac.uk"
 set home         $::env(HOME)
 set matlab_base "$home/Scratch/.matlab_R2026b_appt"
 set sif_image    "/apps/matlab/R2026b/matlab_R2026b_all.sif"

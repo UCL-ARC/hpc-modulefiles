@@ -19,19 +19,12 @@ module-whatis "Adds Matlab R2026b to your environment using Apptainer."
 
 setenv MLM_LICENSE_FILE "27001@lic-matlab.ucl.ac.uk"
 set home         $::env(HOME)
-set matlab_base "$home/Scratch/.matlab_R2026b_appt"
+set matlab_base  "$home/Scratch/.matlab_R2026b_appt"
 set tmp_dir      "$matlab_base/tmp"
 set pref_dir     "$matlab_base/prf"
 set xdg_dir      "$matlab_base/run"
 set cache_dir    "$matlab_base/cache"
 set user_dir     "$matlab_base/userpath"
-
-# Prefer existing non-/tmp TMPDIR (e.g., Slurm node-local TMPDIR), else use Scratch
-if { [info exists ::env(TMPDIR)] && $::env(TMPDIR) ne "" && $::env(TMPDIR) ne "/tmp" } {
-    set active_tmp $::env(TMPDIR)
-} else {
-    set active_tmp $tmp_dir
-}
 
 if { [modulefunctions::isModuleLoad] } {
     puts stderr "Loading Matlab Container"
@@ -41,6 +34,13 @@ if { [modulefunctions::isModuleLoad] } {
             break
         }
     }
+}
+
+# Prefer existing non-/tmp TMPDIR (e.g., Slurm node-local TMPDIR), else use Scratch
+if { [info exists ::env(TMPDIR)] && $::env(TMPDIR) ne "" && $::env(TMPDIR) ne "/tmp" } {
+    set active_tmp $::env(TMPDIR)
+} else {
+    set active_tmp $tmp_dir
 }
 
 setenv MATLAB_USERPATH        $user_dir

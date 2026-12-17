@@ -20,42 +20,42 @@ module-whatis "Adds Matlab R2026b to your environment using Apptainer."
 setenv MLM_LICENSE_FILE "27001@lic-matlab.ucl.ac.uk"
 set home         $::env(HOME)
 set matlab_base "$home/Scratch/.matlab_R2026b_appt"
-set sif_image    "/apps/matlab/R2026b/matlab_R2026b_all.sif"
 set tmp_dir      "$matlab_base/tmp"
 set pref_dir     "$matlab_base/prf"
 set xdg_dir      "$matlab_base/run"
 set cache_dir    "$matlab_base/cache"
 set user_dir     "$matlab_base/userpath"
 
+# Prefer existing non-/tmp TMPDIR (e.g., Slurm node-local TMPDIR), else use Scratch
+if { [info exists ::env(TMPDIR)] && $::env(TMPDIR) ne "" && $::env(TMPDIR) ne "/tmp" } {
+    set active_tmp $::env(TMPDIR)
+} else {
+    set active_tmp $tmp_dir
+}
+
 if { [modulefunctions::isModuleLoad] } {
     puts stderr "Loading Matlab Container"
-    if { [modulefunctions::createDir "$matlab_base"] } { puts stderr "Creating Matlab Scratch directory:$matlab_base"
-    } else { puts stderr "Matlab Scratch directory creation failed." break }
-    if { [modulefunctions::createDir "$tmp_dir"] } {puts stderr "Creating Matlab tmp directory:$tmp_dir"
-    } else { puts stderr "Matlab tmp directory creation failed." break }
-    if { [modulefunctions::createDir "$pref_dir"] } {puts stderr "Creating Matlab pref directory:$pref_dir"
-    } else { puts stderr "Matlab pref directory creation failed." break }
-    if { [modulefunctions::createDir "$xdg_dir"] } {puts stderr "Creating Matlab xdg directory:$xdg_dir"
-    } else { puts stderr "Matlab xdg directory creation failed." break }
-    if { [modulefunctions::createDir "$cache_dir"] } {puts stderr "Creating Matlab cache directory:$cache_dir"
-    } else { puts stderr "Matlab cache directory creation failed." break }
-    if { [modulefunctions::createDir "$user_dir"] } {puts stderr "Creating Matlab user directory:$user_dir"
-    } else { puts stderr "Matlab user directory creation failed." break }
+    foreach dir [list $matlab_base $tmp_dir $pref_dir $xdg_dir $cache_dir $user_dir] {
+        if { ![modulefunctions::createDir "$dir"] } {
+            puts stderr "Failed to create directory: $dir"
+            break
+        }
+    }
 }
 
 setenv MATLAB_USERPATH        $user_dir
-setenv TMPDIR                 $tmp_dir
-setenv TEMP                   $tmp_dir
-setenv TMP                    $tmp_dir
+setenv TMPDIR                 $active_tmp
+setenv TEMP                   $active_tmp
+setenv TMP                    $active_tmp
 setenv MATLAB_PREFDIR         $pref_dir
-setenv MATLAB_LOG_DIR         $tmp_dir
-setenv MCR_CACHE_ROOT         $tmp_dir
+setenv MATLAB_LOG_DIR         $active_tmp
+setenv MCR_CACHE_ROOT         $active_tmp
 setenv XDG_RUNTIME_DIR        $xdg_dir
-setenv APPTAINER_TMPDIR       $tmp_dir
-setenv SINGULARITY_TMPDIR     $tmp_dir
+setenv APPTAINER_TMPDIR       $active_tmp
+setenv SINGULARITY_TMPDIR     $active_tmp
 setenv APPTAINER_CACHEDIR     $cache_dir
 setenv SINGULARITY_CACHEDIR   $cache_dir
-setenv APPTAINER_BINDPATH     "$tmp_dir:/tmp,$home:$home,$user_dir:$home/Documents/MATLAB"
-setenv SINGULARITY_BINDPATH   "$tmp_dir:/tmp,$home:$home,$user_dir:$home/Documents/MATLAB"
+setenv APPTAINER_BINDPATH     "$active_tmp:/tmp,$home:$home,$home/Scratch:$home/Scratch,$user_dir:$home/Documents/MATLAB"
+setenv SINGULARITY_BINDPATH   "$active_tmp:/tmp,$home:$home,$home/Scratch:$home/Scratch,$user_dir:$home/Documents/MATLAB"
 
-set-alias matlab "apptainer exec $sif_image matlab"
+prepend-path PATH             "/apps/matlab/R2026b/bin"

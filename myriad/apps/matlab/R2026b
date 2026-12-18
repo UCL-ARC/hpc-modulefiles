@@ -18,13 +18,14 @@ module-whatis "Adds Matlab R2026b to your environment using Apptainer."
 # Location of Matlab:
 
 setenv MLM_LICENSE_FILE "27001@lic-matlab.ucl.ac.uk"
-set home         $::env(HOME)
+set home          $::env(HOME)
 set matlab_base  "$home/Scratch/.matlab_R2026b_appt"
 set tmp_dir      "$matlab_base/tmp"
 set pref_dir     "$matlab_base/prf"
 set xdg_dir      "$matlab_base/run"
 set cache_dir    "$matlab_base/cache"
 set user_dir     "$matlab_base/userpath"
+set active_tmp    $tmp_dir
 
 # In a job TMPDIR and /tmp are the same and cleaned up - on login node try $XDG_RUNTIME_DIR (/run/user/$uid)
 if [modulefunctions::isModuleLoad] {

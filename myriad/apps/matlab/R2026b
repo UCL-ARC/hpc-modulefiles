@@ -38,8 +38,10 @@ if [modulefunctions::isModuleLoad] {
     if [modulefunctions::isTMPDIR] {
         # Check TMPDIR has a reasonable amount of free space (1GB): if not, point to Scratch instead
         if {[modulefunctions::getTmpdirFreeSpace] >= (1024*1024)} {
+            puts stderr "TMPDIR availble, setting temporary space here"
             set active_tmp $::env(TMPDIR)
         } else {
+            puts stderr "TMPDIR not availble, setting temporary space in Scratch"
             set active_tmp $tmp_dir
         }
     } else {
@@ -50,13 +52,6 @@ if [modulefunctions::isModuleLoad] {
         }
     }
 } 
-
-# Prefer existing non-/tmp TMPDIR (e.g., Slurm node-local TMPDIR), else use Scratch
-if { [info exists ::env(TMPDIR)] && $::env(TMPDIR) ne "" && $::env(TMPDIR) ne "/tmp" } {
-    set active_tmp $::env(TMPDIR)
-} else {
-    set active_tmp $tmp_dir
-}
 
 setenv MATLAB_USERPATH        $user_dir
 setenv TMPDIR                 $active_tmp

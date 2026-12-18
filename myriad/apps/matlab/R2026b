@@ -37,10 +37,9 @@ if [modulefunctions::isModuleLoad] {
         }
     }
     if [modulefunctions::isTMPDIR] {
-        puts stderr "TMPDIR availble"
         # Check TMPDIR has a reasonable amount of free space (1GB): if not, point to Scratch instead
         if {[modulefunctions::getTmpdirFreeSpace] >= (1024*1024)} {
-            puts stderr "Enough TMPDIR availble, setting temporary space here"
+            puts stderr "Node TMPDIR available, setting temporary space there"
             set active_tmp $::env(TMPDIR)
         } else {
             puts stderr "Not enough TMPDIR not availble, setting temporary space in Scratch"

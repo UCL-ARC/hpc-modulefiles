@@ -35,7 +35,7 @@ if [modulefunctions::isModuleLoad] {
             break
         }
     }
-    if [modulefunctions::isTMPDIR && $::env(TMPDIR) ne "/tmp"] {
+    if [modulefunctions::isTMPDIR] {
         # Check TMPDIR has a reasonable amount of free space (1GB): if not, point to Scratch instead
         if {[modulefunctions::getTmpdirFreeSpace] >= (1024*1024)} {
             set active_tmp $::env(TMPDIR)

@@ -42,7 +42,7 @@ if [modulefunctions::isModuleLoad] {
             puts stderr "Node TMPDIR available, setting temporary space there"
             set active_tmp $::env(TMPDIR)
         } else {
-            puts stderr "Not enough TMPDIR not availble, setting temporary space in Scratch"
+            puts stderr "Not enough TMPDIR available in the node, setting temporary space in Scratch"
             set active_tmp $tmp_dir
         }
     } else {

@@ -26,7 +26,8 @@ set xdg_dir      "$matlab_base/run"
 set cache_dir    "$matlab_base/cache"
 set user_dir     "$matlab_base/userpath"
 
-if { [modulefunctions::isModuleLoad] } {
+# In a job TMPDIR and /tmp are the same and cleaned up - on login node try $XDG_RUNTIME_DIR (/run/user/$uid)
+if [modulefunctions::isModuleLoad] {
     puts stderr "Loading Matlab Container"
     foreach dir [list $matlab_base $tmp_dir $pref_dir $xdg_dir $cache_dir $user_dir] {
         if { ![modulefunctions::createDir "$dir"] } {
@@ -34,7 +35,21 @@ if { [modulefunctions::isModuleLoad] } {
             break
         }
     }
-}
+    if [modulefunctions::isTMPDIR && $::env(TMPDIR) ne "/tmp"] {
+        # Check TMPDIR has a reasonable amount of free space (1GB): if not, point to Scratch instead
+        if {[modulefunctions::getTmpdirFreeSpace] >= (1024*1024)} {
+            set active_tmp $::env(TMPDIR)
+        } else {
+            set active_tmp $tmp_dir
+        }
+    } else {
+        if {[info exists ::env(XDG_RUNTIME_DIR)]} {
+            set xdg_dir $::env(XDG_RUNTIME_DIR)/matlab.[randomLabel]
+        } else {
+            set xdg_dir "$matlab_base/run"
+        }
+    }
+} 
 
 # Prefer existing non-/tmp TMPDIR (e.g., Slurm node-local TMPDIR), else use Scratch
 if { [info exists ::env(TMPDIR)] && $::env(TMPDIR) ne "" && $::env(TMPDIR) ne "/tmp" } {
@@ -48,7 +63,7 @@ setenv TMPDIR                 $active_tmp
 setenv TEMP                   $active_tmp
 setenv TMP                    $active_tmp
 setenv MATLAB_PREFDIR         $pref_dir
-setenv MATLAB_LOG_DIR         $active_tmp
+setenv MATLAB_LOG_DIR         $tmp_dir
 setenv MCR_CACHE_ROOT         $active_tmp
 setenv XDG_RUNTIME_DIR        $xdg_dir
 setenv APPTAINER_TMPDIR       $active_tmp
